@@ -31,6 +31,14 @@ export default function Breadcrumbs({ dynamicTitle }: { dynamicTitle?: string })
 
   if (pathname === '/' || pathname === '') return null;
   if (pathname.startsWith('/admin')) return null;
+  
+  // Skip global breadcrumb on detail pages
+  const isDetailPage =
+    /^\/vehicles\/[^/]+$/.test(pathname) ||
+    /^\/charging-stations\/[^/]+$/.test(pathname) ||
+    /^\/news\/[^/]+$/.test(pathname);
+  
+  if (isDetailPage) return null;
 
   const segments = pathname.split('/').filter(Boolean);
   if (segments.length === 0) return null;
